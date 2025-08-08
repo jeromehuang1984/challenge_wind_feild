@@ -77,7 +77,8 @@
         varying vec2 v_tex_pos;
 
         void main() {
-            vec4 color = texture2D(u_screen, 1.0 - v_tex_pos);
+//            vec4 color = texture2D(u_screen, 1.0 - v_tex_pos);
+            vec4 color = texture2D(u_screen, v_tex_pos);
             // a hack to guarantee opacity fade out even with a value close to 1.0
             gl_FragColor = vec4(floor(255.0 * color * u_opacity) / 255.0);
         }
@@ -105,8 +106,9 @@
         }
 
         // wind speed lookup; use manual bilinear filtering based on 4 adjacent pixels for smooth interpolation
-        vec2 lookup_wind(const vec2 uv) {
+        vec2 lookup_wind(vec2 uv) {
             // return texture2D(u_wind, uv).rg; // lower-res hardware filtering
+            uv.y = 1.0 - uv.y;
             vec2 px = 1.0 / u_wind_res;
             vec2 vc = (floor(uv * u_wind_res)) * px;
             vec2 f = fract(uv * u_wind_res);
