@@ -46,7 +46,8 @@
         varying vec2 v_particle_pos;
 
         void main() {
-            vec2 velocity = mix(u_wind_min, u_wind_max, texture2D(u_wind, v_particle_pos).rg);
+            vec2 vPos = vec2(v_particle_pos.x, 1.0 - v_particle_pos.y);
+            vec2 velocity = mix(u_wind_min, u_wind_max, texture2D(u_wind, vPos).rg);
             float speed_t = length(velocity) / length(u_wind_max);
 
             // color ramp is encoded in a 16x16 texture
@@ -169,6 +170,18 @@
     }
 </script>
 <script type="module">
+    //= wind field simulation MODULE ================================================================
+
+    // (8 August 2025)
+    //
+    // History: This is an update of a three.js wind field simulation created in 2025 by jeromehuang1984 (https://github.com/jeromehuang1984/challenge_wind_feild),
+    // based on a 2016 js version created by Volodymyr Agafonkin (https://github.com/mapbox/webgl-wind) and adapted to three.js by jeromehuang1984
+    //
+    // Pavel Boytchev help a lot in adapt wind field simulation demo to three.js in August 2025
+    //
+    // As with the wind field simulation module, this module is licensed under a
+    // Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported License.
+
     import * as THREE from 'three'
     import {OrbitControls} from "three/addons/controls/OrbitControls.js"
 
